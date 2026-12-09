@@ -21,6 +21,7 @@ const state = {
   bundle: null,
   siteConfig: { discussion_url: "", repository_url: "", default_lang: "en" },
   detailsOpen: false,
+  shockFeedOpen: false,
   charts: {},
   activeTab: "recovery",
   targetDateMs: null,
@@ -115,11 +116,19 @@ function applyStaticTranslations() {
   set("clockEstimatePrefix", d.clockEstimatePrefix);
   set("shockTickerTag", d.shockTickerTag);
   set("shockTickerText", d.shockTickerText);
+  const shockCount = (state.bundle && state.bundle.scenarios && state.bundle.scenarios.base && state.bundle.scenarios.base.structural_shocks)
+    ? state.bundle.scenarios.base.structural_shocks.length
+    : 5;
+  set("shockFeedBtnLabel", state.shockFeedOpen ? d.shockFeedHide : d.shockFeedOpen(shockCount));
+  set("shockFeedArrow", state.shockFeedOpen ? "▴" : "▾");
+  set("shockFeedNote", d.shockFeedNote);
+  set("shockFeedCloseBtn", `${d.shockFeedHide} ▴`);
   set("shocksHeading", d.shocksHeading);
   set("rigorTitle", d.rigorTitle);
   set("rigorP1", d.rigorP1);
   set("rigorP2", d.rigorP2);
   set("rigorP3", d.rigorP3);
+  set("rigorP4", d.rigorP4);
   set("clockTagline", d.clockTagline);
   set("uYears", d.uYears); set("uMonths", d.uMonths); set("uDays", d.uDays);
   set("uHours", d.uHours); set("uMin", d.uMin); set("uSec", d.uSec);
@@ -279,6 +288,10 @@ function renderClockStage(sc) {
   if (rngEl && rng.earliest_ym && rng.latest_ym) {
     rngEl.textContent = `(${d.clockRangePrefix} ${fmtYm(rng.earliest_ym, false)} – ${fmtYm(rng.latest_ym, false)})`;
   }
+  renderStructuralShocks(sc.structural_shocks || [], "heroShocksList");
+  const shockCount = (sc.structural_shocks || []).length;
+  const lblEl = document.getElementById("shockFeedBtnLabel");
+  if (lblEl) lblEl.textContent = state.shockFeedOpen ? d.shockFeedHide : d.shockFeedOpen(shockCount);
 
   // Minimal ominous trajectory chart: NO clutter, NO noisy numbers, just actual -> red trajectory -> collision dot
   const ch = getChart("chartMinimal");
@@ -492,8 +505,8 @@ function renderDetailsDrawer(sc, obs, events) {
   document.getElementById("footerTimestamp").textContent = `UTC ${state.bundle.generated_at_utc || "—"}`;
 }
 
-function renderStructuralShocks(shocks) {
-  const box = document.getElementById("shocksList");
+function renderStructuralShocks(shocks, targetId = "shocksList") {
+  const box = document.getElementById(targetId);
   if (!box) return;
   box.innerHTML = shocks.map((sh) => {
     const links = (sh.sources || [])
@@ -874,6 +887,19 @@ function bindUi() {
   document.querySelectorAll("#langSwitcher button").forEach((btn) => {
     btn.addEventListener("click", () => setLang(btn.dataset.lang));
   });
+
+  const setShockFeed = (open) => {
+    state.shockFeedOpen = open;
+    const btn = document.getElementById("shockFeedToggle");
+    const panel = document.getElementById("shockFeedPanel");
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (panel) panel.hidden = !open;
+    applyStaticTranslations();
+  };
+  const shockBtn = document.getElementById("shockFeedToggle");
+  if (shockBtn) shockBtn.addEventListener("click", () => setShockFeed(!state.shockFeedOpen));
+  const shockClose = document.getElementById("shockFeedCloseBtn");
+  if (shockClose) shockClose.addEventListener("click", () => setShockFeed(false));
 
   document.getElementById("toggleDetailsBtn").addEventListener("click", () => {
     state.detailsOpen = !state.detailsOpen;

@@ -55,8 +55,48 @@ SCENARIO_PRESETS: dict[str, dict[str, Any]] = {
     },
 }
 
-# Verified real-world non-trend structural discontinuities (audited against primary advisories)
+# Verified real-world non-trend structural discontinuities (audited against primary advisories & preprints)
 STRUCTURAL_SHOCKS: list[dict[str, Any]] = [
+    {
+        "id": "dec_2026_quantum_ecdlp",
+        "date": "2026-12-08",
+        "category": "Quantum Horizon (Theoretical)",
+        "severity": "warn",
+        "title": "Google Quantum AI models ~21s parallel ECDLP key recovery across networked quantum fleet",
+        "detail": (
+            "Preprint arXiv:2612.13694 (Khattar, Zalcman, Babbush, Gidney & Ekera) splits Shor's algorithm into "
+            "reusable pre-computation and a ~21s post-key phase across 13 quantum-networked (or 37 classically-networked) "
+            "fault-tolerant machines, raising theoretical Bitcoin mempool race probability to 96.6% (exp(-21/600)). "
+            "Strictly theoretical forecast: required fault-tolerant quantum hardware does not exist today."
+        ),
+        "model_relevance": (
+            "Distinct from classical AI breakthroughs, yet both compress the long-term margin around the same "
+            "multi-year post-quantum migration bottleneck (TLS, IoT, digital identity, crypto)."
+        ),
+        "sources": [
+            {"label": "arXiv:2612.13694 (Google Quantum AI / KTH)", "url": "https://arxiv.org/abs/2612.13694"},
+        ],
+    },
+    {
+        "id": "dec_2026_apereo_tto",
+        "date": "2026-12-07",
+        "category": "AI Attack Velocity (TTO)",
+        "severity": "critical",
+        "title": "CrowdStrike: lone operator + LLM agent hits 3 enterprises via non-CVE Apereo CAS flaw (<6m crypto RE)",
+        "detail": (
+            "Between Oct 4–9, 2026 (disclosed Dec 7), one human-guided LLM agent compromised a US logistics firm and "
+            "two insurers through an unauthenticated SpEL injection in Apereo CAS (patched in 7.3.8.3; no CVE assigned "
+            "at exploitation). The agent reverse-engineered a proprietary encryption class in under 6 minutes and stole "
+            "~9,000 TOTP MFA seeds, Kerberos keytabs, SAML signing keys, and TLS secrets in 69–74 minutes."
+        ),
+        "model_relevance": (
+            "Empirical proof of Time-to-Objective (TTO) collapse and the non-CVE blind spot: non-CVE flaws never "
+            "enter CISA KEV, and stolen MFA/SAML keys remain dangerous after the vulnerability is patched."
+        ),
+        "sources": [
+            {"label": "CrowdStrike Technical Report", "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"},
+        ],
+    },
     {
         "id": "dec_2026_ecc",
         "date": "2026-12-02",
@@ -80,24 +120,6 @@ STRUCTURAL_SHOCKS: list[dict[str, Any]] = [
         ],
     },
     {
-        "id": "jul_2024_crowdstrike",
-        "date": "2024-07-19",
-        "category": "Monoculture SPOF",
-        "severity": "high",
-        "title": "CrowdStrike Falcon kernel update takes ~8.5M Windows endpoints offline globally",
-        "detail": (
-            "A single defective content configuration update cascaded simultaneously across airlines, hospitals, "
-            "banks, and emergency services worldwide — requiring manual host-level recovery."
-        ),
-        "model_relevance": (
-            "Empirical benchmark of discontinuous monoculture tail risk: zero prior signal on smooth attack "
-            "curves before instantaneous global impact."
-        ),
-        "sources": [
-            {"label": "Microsoft Post-Incident Analysis", "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/"},
-        ],
-    },
-    {
         "id": "2024_2026_prepositioning",
         "date": "2024–2026",
         "category": "Covert Pre-Positioning",
@@ -113,6 +135,24 @@ STRUCTURAL_SHOCKS: list[dict[str, Any]] = [
         ),
         "sources": [
             {"label": "CISA Advisories", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"},
+        ],
+    },
+    {
+        "id": "jul_2024_crowdstrike",
+        "date": "2024-07-19",
+        "category": "Monoculture SPOF",
+        "severity": "high",
+        "title": "CrowdStrike Falcon kernel update takes ~8.5M Windows endpoints offline globally",
+        "detail": (
+            "A single defective content configuration update cascaded simultaneously across airlines, hospitals, "
+            "banks, and emergency services worldwide — requiring manual host-level recovery."
+        ),
+        "model_relevance": (
+            "Empirical benchmark of discontinuous monoculture tail risk: zero prior signal on smooth attack "
+            "curves before instantaneous global impact."
+        ),
+        "sources": [
+            {"label": "Microsoft Post-Incident Analysis", "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/"},
         ],
     },
 ]
