@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Digital Collapse Clock">
+  <meta property="og:description" content="Live extrapolation of global cyber exploitation velocity against humanity's capacity to patch and recover. Open data. Challenge the math.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Digital Collapse Clock</title>
+  <link rel="stylesheet" href="./static/styles.css" data-asset="css">
+  <script src="./static/vendor/echarts.min.js" data-asset="echarts"></script>
+  <script src="./static/i18n.js" data-asset="i18n"></script>
+</head>
+<body>
+  <!-- ==================== FIRST SCREEN: OMINOUS COUNTDOWN + ONE CLEAN CURVE ==================== -->
+  <section class="clock-stage" id="clockTop">
+    <header class="stage-top">
+      <div class="stage-brand" id="brandTitle">Digital Collapse Clock</div>
+      <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="ru">RU</button>
+        <button data-lang="es">ES</button>
+        <button data-lang="zh">中文</button>
+        <button data-lang="hi">हिन्दी</button>
+        <button data-lang="fr">FR</button>
+      </div>
+    </header>
+
+    <div class="stage-center">
+      <div class="clock-caption" id="clockLabel">Until the digital world breaks faster than humanity can fix it</div>
+
+      <div class="countdown-grid" id="countdownGrid" aria-live="off">
+        <div class="cd-cell"><div class="cd-num" id="cdYears">--</div><div class="cd-unit" id="uYears">Years</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdMonths">--</div><div class="cd-unit" id="uMonths">Months</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdDays">--</div><div class="cd-unit" id="uDays">Days</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdHours">--</div><div class="cd-unit" id="uHours">Hours</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdMin">--</div><div class="cd-unit" id="uMin">Min</div></div>
+        <div class="cd-cell cd-sec"><div class="cd-num" id="cdSec">--</div><div class="cd-unit" id="uSec">Sec</div></div>
+      </div>
+
+      <div class="clock-target-line">
+        <span id="clockEstimatePrefix">Projected breaking point:</span>
+        <strong id="clockTargetDate">—</strong>
+        <span class="clock-range-sub" id="clockRangeSub"></span>
+      </div>
+
+      <div class="minimal-chart-wrap">
+        <div id="chartMinimal" class="minimal-chart-box"></div>
+      </div>
+    </div>
+
+    <div class="stage-bottom">
+      <div class="shock-ribbon">
+        <span class="shock-ribbon-tag" id="shockTickerTag">DEC 2026</span>
+        <span id="shockTickerText">Anthropic &amp; OpenAI frontier models uncovered a classical weakness in P-256 elliptic-curve cryptography. NSA &amp; CISA issued an urgent post-quantum migration advisory (RSA-2048 &amp; NIST PQC remain intact).</span>
+      </div>
+      <p class="clock-tagline" id="clockTagline">
+        Banks, hospitals, power grids, flights, and payments all run on the internet. Right now, hackers and AI are breaking systems faster than engineers can patch them. This clock tracks when the backlog outruns our ability to fix it — open data, prove the math wrong.
+      </p>
+      <button class="explore-btn" id="toggleDetailsBtn">
+        <span id="toggleDetailsText">How does this work? Explore data &amp; challenge the math</span>
+        <span id="toggleDetailsArrow">▾</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== EXPANDABLE DEEP ANALYSIS, LEGEND, SCENARIOS & CRITIQUE ==================== -->
+  <section class="details-drawer" id="detailsDrawer">
+    <main class="container">
+      <!-- 1. LEGEND + OPEN CRITIQUE -->
+      <section class="editorial-grid" id="critique">
+        <div class="legend-col">
+          <h2 id="legendTitle">What is this clock — and why does it exist?</h2>
+          <p id="legendP1">—</p>
+          <p id="legendP2">—</p>
+          <p id="legendP3">—</p>
+        </div>
+
+        <div class="critique-col">
+          <h2 id="critiqueTitle">Open for World Critique — Challenge This Model</h2>
+          <p class="critique-lead" id="critiqueLead">—</p>
+          <ul class="critique-list">
+            <li><div class="critique-q-title" id="q1Title">—</div><div class="critique-q-body" id="q1Body">—</div></li>
+            <li><div class="critique-q-title" id="q2Title">—</div><div class="critique-q-body" id="q2Body">—</div></li>
+            <li><div class="critique-q-title" id="q3Title">—</div><div class="critique-q-body" id="q3Body">—</div></li>
+            <li><div class="critique-q-title" id="q4Title">—</div><div class="critique-q-body" id="q4Body">—</div></li>
+          </ul>
+          <div class="critique-actions">
+            <a class="btn btn-danger" id="btnDiscuss" href="#critique" target="_blank" rel="noopener noreferrer">Join Open Discussion / Submit Critique</a>
+            <button class="btn" id="btnDownloadJson">Download Raw Snapshot JSON</button>
+          </div>
+          <div class="discuss-hint" id="discussHint"></div>
+        </div>
+      </section>
+
+      <!-- 2. THREE PHYSICAL SENSORS + BLIND SPOT -->
+      <section class="sensors-strip" aria-label="Three physical stability sensors">
+        <div class="sensor-cell">
+          <div class="sensor-top">
+            <span class="sensor-title" id="s1Title">—</span>
+            <span class="tag" id="s1Badge">—</span>
+          </div>
+          <div class="sensor-val" id="s1Val">—</div>
+          <div class="sensor-detail" id="s1Detail">—</div>
+        </div>
+        <div class="sensor-cell">
+          <div class="sensor-top">
+            <span class="sensor-title" id="s2Title">—</span>
+            <span class="tag" id="s2Badge">—</span>
+          </div>
+          <div class="sensor-val" id="s2Val">—</div>
+          <div class="sensor-detail" id="s2Detail">—</div>
+        </div>
+        <div class="sensor-cell">
+          <div class="sensor-top">
+            <span class="sensor-title" id="s3Title">—</span>
+            <span class="tag" id="s3Badge">—</span>
+          </div>
+          <div class="sensor-val" id="s3Val">—</div>
+          <div class="sensor-detail" id="s3Detail">—</div>
+        </div>
+      </section>
+
+      <div class="blind-spot">
+        <strong id="blindSpotTitle">Intelligence &amp; Mathematical Blind Spot:</strong>
+        <span id="blindSpotBody">—</span>
+      </div>
+
+      <!-- 2b. VERIFIED STRUCTURAL SHOCKS + RIGOR NOTE -->
+      <section class="shocks-section">
+        <h3 id="shocksHeading">Verified Structural Shocks (Non-Trend Events)</h3>
+        <div id="shocksList"></div>
+      </section>
+
+      <section class="rigor-box">
+        <h3 id="rigorTitle">Methodological Note for Mathematicians &amp; Security Researchers</h3>
+        <ul>
+          <li id="rigorP1">—</li>
+          <li id="rigorP2">—</li>
+          <li id="rigorP3">—</li>
+        </ul>
+      </section>
+
+      <!-- 3. INTERACTIVE SCENARIO & TTE LABORATORY -->
+      <section class="lab-block">
+        <div class="lab-toolbar">
+          <div class="segmented" id="chartModeSelector" role="group">
+            <button data-mode="race" class="active" id="btnModeRace">Attack vs Defense Race</button>
+            <button data-mode="tte" id="btnModeTte">Patch Window (Days to Exploit)</button>
+          </div>
+          <div class="completeness-pill" id="completenessPill">—</div>
+        </div>
+
+        <div class="lab-summary">
+          <div>
+            <div class="lab-date" id="labDate">—</div>
+            <div class="lab-sub" id="labSub">—</div>
+          </div>
+          <div class="lab-nums">
+            <span><span id="lblStatLoad">Load</span>: <strong id="statLoad">—</strong></span>
+            <span><span id="lblStatAttack">Attacks</span>: <strong id="statAttackRate">—</strong></span>
+            <span><span id="lblStatDef">Defense</span>: <strong id="statDefRate">—</strong></span>
+          </div>
+        </div>
+
+        <div id="chartDetail" class="detail-chart-box"></div>
+
+        <div class="scenario-bar" id="scenarioBar">
+          <div class="scenario-controls">
+            <span id="lblScenario"><strong>Defense adaptation C(t):</strong></span>
+            <button class="preset-btn" data-scenario="stagnant" id="btnScenStagnant">Stagnant (+0%/yr, 2.5×)</button>
+            <button class="preset-btn active" data-scenario="base" id="btnScenBase">Baseline (+8%/yr, 2.5×)</button>
+            <button class="preset-btn" data-scenario="adaptive" id="btnScenAdaptive">AI-Defense (+16%/yr, 3.0×)</button>
+          </div>
+        </div>
+        <div class="basis-note" id="basisNote">—</div>
+      </section>
+
+      <!-- 4. FULL SCIENTIFIC OBSERVATORY (5 TABS) -->
+      <section class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-label"><span id="advKpiHawkes">Wave Clustering</span><span class="mono">Hawkes n</span></div>
+          <div class="kpi-value" id="kpiVelocity">—</div>
+          <div class="kpi-sub" id="kpiVelocitySub">—</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label"><span id="advKpiRho">Recovery Load</span><span class="mono">ρ = E[A]/E[C]</span></div>
+          <div class="kpi-value" id="kpiRho">—</div>
+          <div class="kpi-sub" id="kpiRhoSub">—</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label"><span id="advKpiCascade">Cascade Factor</span><span class="mono">R = ρ(K)</span></div>
+          <div class="kpi-value" id="kpiCascade">—</div>
+          <div class="kpi-sub" id="kpiCascadeSub">—</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label"><span id="advKpiRisk">Cross-Sector Risk</span><span class="mono">30 / 90d</span></div>
+          <div class="kpi-value" id="kpiRisk">—</div>
+          <div class="kpi-sub" id="kpiRiskSub">—</div>
+        </div>
+      </section>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="recovery" id="tabLblRecovery">Recovery Queue (ρ)</button>
+        <button class="tab-btn" data-tab="cascade" id="tabLblCascade">Cascade Graph (K)</button>
+        <button class="tab-btn" data-tab="forecast" id="tabLblForecast">Hawkes &amp; Bayesian Risk</button>
+        <button class="tab-btn" data-tab="backtest" id="tabLblBacktest">Walk-Forward Backtest</button>
+        <button class="tab-btn" data-tab="sources" id="tabLblSources">Primary Sources &amp; Audit</button>
+      </nav>
+
+      <section class="tab-panel active" id="tab-recovery">
+        <div class="grid-3-2">
+          <div class="section-block">
+            <div class="section-header">
+              <h2>ρ(t) &amp; B(t) · 365d</h2>
+              <span class="section-note">B(t+1) = max(0, B(t) + A(t) − C(t))</span>
+            </div>
+            <div id="chartRecoveryHistory" class="chart-box-tall"></div>
+          </div>
+          <div class="section-block">
+            <div class="section-header">
+              <h2 id="simTitle">Recovery Queue Stress Simulator</h2>
+              <span class="section-note">Client-side interactive</span>
+            </div>
+            <div class="sim-controls">
+              <div class="control-row">
+                <label><span id="lblSimDmg">New damage A(t)</span><strong id="simDmgVal" class="mono">180 h/d</strong></label>
+                <input type="range" id="simDmg" min="40" max="600" step="10" value="180">
+              </div>
+              <div class="control-row">
+                <label><span id="lblSimCap">Capacity C(t)</span><strong id="simCapVal" class="mono">220 h/d</strong></label>
+                <input type="range" id="simCap" min="60" max="600" step="10" value="220">
+              </div>
+              <div class="control-row">
+                <label><span id="lblSimMult">Shock multiplier</span><strong id="simShockMultVal" class="mono">1.0×</strong></label>
+                <input type="range" id="simShockMult" min="1.0" max="4.0" step="0.1" value="1.0">
+              </div>
+              <div class="control-row">
+                <label><span id="lblSimDays">Shock duration</span><strong id="simShockDaysVal" class="mono">0 d</strong></label>
+                <input type="range" id="simShockDays" min="0" max="20" step="1" value="0">
+              </div>
+            </div>
+            <div class="sim-summary" id="simSummary"></div>
+            <div id="chartRecoverySim" class="chart-box" style="height:200px;"></div>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="thSector">Sector</th>
+                  <th id="thStatus">Status</th>
+                  <th class="num">ρ (30d)</th>
+                  <th class="num">Δρ</th>
+                  <th class="num">A(t) h/d</th>
+                  <th class="num">C(s) h/d</th>
+                  <th class="num">B(t) h</th>
+                </tr>
+              </thead>
+              <tbody id="sectorRecoveryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-cascade">
+        <div class="grid-3-2">
+          <div class="section-block">
+            <div class="section-header">
+              <h2>K Dependency Matrix</h2>
+              <span class="section-note" id="cascadeMetaNote">—</span>
+            </div>
+            <div id="chartCascadeGraph" class="chart-box-tall"></div>
+          </div>
+          <div class="section-block">
+            <div class="section-header"><h2>v(k+1) = K · v(k)</h2></div>
+            <div class="filter-bar">
+              <select id="cascadeOrigin"></select>
+              <select id="cascadeMag">
+                <option value="1.0">1.0×</option>
+                <option value="2.0">2.0×</option>
+                <option value="3.0">3.0×</option>
+              </select>
+              <button class="btn btn-danger" id="runCascadeSimBtn">Simulate Wave</button>
+            </div>
+            <div class="sim-summary" id="cascadeSimSummary"></div>
+            <div id="chartCascadeWave" class="chart-box" style="height:220px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-forecast">
+        <div class="section-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="thHorizon">Horizon</th>
+                  <th class="num" id="thL1">Level 1 · Major Outage</th>
+                  <th class="num" id="thL2">Level 2 · Cross-Sector (≥3)</th>
+                  <th class="num" id="thL3">Level 3 · Collapse Scenario (Low/Base/Stress)</th>
+                </tr>
+              </thead>
+              <tbody id="forecastTableBody"></tbody>
+            </table>
+          </div>
+          <div class="callout">Level 3 (systemic collapse: ≥4 critical sectors holding &gt;5 days of capacity backlog continuously for ≥7 days, with +45% emergency mobilization) has 0 historical observations. Shown as a 600-trajectory Monte Carlo scenario band, not a calibrated objective probability.</div>
+        </div>
+        <div class="grid-2">
+          <div class="section-block">
+            <div class="section-header"><h2>Hawkes λ(t)</h2></div>
+            <div id="chartHawkes" class="chart-box"></div>
+          </div>
+          <div class="section-block">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Stream</th><th class="num">N</th><th class="num">n = ατ</th><th class="num">τ (d)</th><th class="num">λ/μ</th><th>LRT p&lt;0.01</th></tr>
+                </thead>
+                <tbody id="hawkesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-backtest">
+        <div class="section-block">
+          <div class="section-header">
+            <h2>Walk-Forward Backtest (30d horizon, weekly origin, no lookahead)</h2>
+            <span class="section-note" id="backtestRangeNote">—</span>
+          </div>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr><th>Target</th><th class="num">Base Rate</th><th class="num">Brier (Model)</th><th class="num">Brier (Seasonal)</th><th class="num">Skill Score</th><th class="num">ROC-AUC</th><th>Verdict</th></tr>
+              </thead>
+              <tbody id="backtestMetricsBody"></tbody>
+            </table>
+          </div>
+          <div id="chartBacktest" class="chart-box-tall"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-sources">
+        <div class="section-block">
+          <div class="filter-bar">
+            <input type="search" id="eventSearch" placeholder="Filter CVE, vendor, provider, IODA…">
+            <select id="eventSectorFilter"><option value="">All sectors</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th id="thDate">Date</th><th id="thSource">Source</th><th id="thEvent">Event &amp; Primary Link</th><th class="num" id="thSeverity">Severity</th></tr>
+              </thead>
+              <tbody id="eventsFeedBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feed</th><th>Status</th><th class="num">Records</th><th>Snapshot SHA-256</th><th>Fetched (UTC)</th></tr>
+              </thead>
+              <tbody id="snapshotSourcesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <span id="footerText">Open public telemetry: CISA KEV × CVEProject cvelistV5, FIRST EPSS, Georgia Tech IODA v2, OONI, 14 infrastructure status APIs, EuRepoC v1.3.2. Zero tracking, zero cookies.</span>
+        <span id="footerTimestamp" class="mono">—</span>
+      </footer>
+    </main>
+  </section>
+
+  <script src="./static/app.js" data-asset="app"></script>
+</body>
+</html>

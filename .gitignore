@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/observatory.db
+data/observatory.db-shm
+data/observatory.db-wal
+data/raw_cache/
+data/snapshots/
+dist/
+release_clean/
+OPSEC_DEPLOY.md
+.DS_Store
