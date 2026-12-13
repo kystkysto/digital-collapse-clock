@@ -34,6 +34,20 @@ def _scrub_local_paths(obj: Any) -> Any:
     return obj
 
 
+def _validate_bundle(bundle: dict[str, Any]) -> None:
+    """Fail fast before publishing if upstream telemetry corruption produced a degenerate snapshot."""
+    comp = bundle.get("observatory", {}).get("completeness", {})
+    sources_ok = int(comp.get("sources_ok", 0))
+    total_events = int(comp.get("total_events_in_db", 0))
+    base = bundle.get("scenarios", {}).get("base", {})
+    sm = base.get("sensor_metrics", {})
+    mttr_now = float(sm.get("mttr_now_h", 0.0))
+    if sources_ok < 12 or total_events < 1000:
+        raise RuntimeError(f"Refusing to publish degraded snapshot: sources_ok={sources_ok}, events={total_events}")
+    if mttr_now > 48.0:
+        raise RuntimeError(f"Refusing to publish anomalous IODA MTTR telemetry artifact: mttr_now_h={mttr_now}")
+
+
 def build_static_site(do_ingest: bool = False, dist_dir: Path = DIST_DIR) -> Path:
     if do_ingest:
         summary = run_ingestion()
@@ -44,6 +58,7 @@ def build_static_site(do_ingest: bool = False, dist_dir: Path = DIST_DIR) -> Pat
 
     bundle = build_full_snapshot_bundle(refresh_model=do_ingest)
     bundle = _scrub_local_paths(bundle)
+    _validate_bundle(bundle)
 
     if dist_dir.exists():
         shutil.rmtree(dist_dir)

@@ -110,3 +110,38 @@ def test_bayesian_and_walk_forward_backtest_no_leakage():
 
     dp = estimate_reporting_delay_profile([0, 1, 1, 2, 3, 5, 10] * 5)
     assert dp["cdf_by_day"][0] <= dp["cdf_by_day"][14]
+
+
+def test_extrapolation_resilient_to_sparse_ioda_timeout(tmp_path):
+    """Regression test: a timed-out IODA month leaving 1 carry-over 430h outage must not explode A(t)."""
+    import shutil
+    import sqlite3
+
+    from app.config import DB_PATH
+    from app.models.extrapolation import compute_global_extrapolation
+
+    db_copy = tmp_path / "sparse_ioda.db"
+    shutil.copy2(DB_PATH, db_copy)
+
+    # Simulate IODA API timeout on the last complete month leaving only 1 extreme 430h carry-over event
+    base_clean = compute_global_extrapolation(db_path=db_copy, scenario="base")
+    last_m = base_clean["last_complete_month"]
+    conn = sqlite3.connect(db_copy)
+    row = conn.execute(
+        "SELECT event_uid FROM events WHERE source_id = 'ioda_v2' AND event_date LIKE ? LIMIT 1",
+        (f"{last_m}%",),
+    ).fetchone()
+    assert row is not None
+    keep_uid = row[0]
+    conn.execute(
+        "DELETE FROM events WHERE source_id = 'ioda_v2' AND event_date LIKE ? AND event_uid != ?",
+        (f"{last_m}%", keep_uid),
+    )
+    conn.execute("UPDATE events SET duration_hours = 430.0 WHERE event_uid = ?", (keep_uid,))
+    conn.commit()
+    conn.close()
+
+    res = compute_global_extrapolation(db_path=db_copy, scenario="base")
+    assert res["sensor_metrics"]["mttr_now_h"] < 10.0
+    assert res["current_load_pct"] < 120.0
+    assert res["target_ym"] is not None and res["target_ym"] > last_m

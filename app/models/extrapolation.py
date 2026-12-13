@@ -243,9 +243,19 @@ def compute_global_extrapolation(
         if not idf.empty else pd.Series(0.0, index=months)
     )
     ioda_mttr = (
-        idf.groupby("ym")["duration_hours"].median().reindex(months, fill_value=1.5).astype(float)
+        idf.groupby("ym")["duration_hours"].median().reindex(months, fill_value=np.nan).astype(float)
         if not idf.empty else pd.Series(1.5, index=months)
     )
+
+    # Guard against partial/timed-out monthly IODA API chunks: if a month has < 20 country events
+    # (when other months have normal coverage >= 20), carry forward the last valid month rather than
+    # letting 1-2 multi-day carry-over events distort monthly frequency or median MTTR.
+    if (ioda_n >= 20).any():
+        sparse_mask = ioda_n < 20
+        ioda_n = ioda_n.mask(sparse_mask).ffill().bfill().fillna(1.0)
+        ioda_mttr = ioda_mttr.mask(sparse_mask).ffill().bfill().fillna(1.5)
+    else:
+        ioda_mttr = ioda_mttr.ffill().bfill().fillna(1.5)
 
     base_fast = max(float(fast_m.iloc[:12].mean()), 1.0)
     base_spof = max(float(spof_m.iloc[:12].mean()), 1.0)
@@ -255,7 +265,8 @@ def compute_global_extrapolation(
     n_fast = fast_m / base_fast
     n_spof = spof_m / base_spof
     n_ioda = ioda_n / base_ioda
-    n_mttr = ioda_mttr / base_mttr
+    # Winsorize single-month MTTR ratio at 6.0x baseline to prevent telemetry artifacts from dominating A(t)
+    n_mttr = (ioda_mttr / base_mttr).clip(upper=6.0)
 
     a_actual = (0.45 * n_fast + 0.25 * n_spof + 0.20 * n_ioda + 0.10 * n_mttr).to_numpy(dtype=float) * 100.0
     t = np.arange(n_obs, dtype=float)
