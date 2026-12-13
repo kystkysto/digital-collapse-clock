@@ -248,10 +248,11 @@ async function loadSiteConfig() {
 }
 
 async function loadBundle() {
-  const endpoints = ["./data/snapshot.json", "/api/snapshot"];
+  const bucket = Math.floor(Date.now() / 60000);
+  const endpoints = [`./data/snapshot.json?t=${bucket}`, "/api/snapshot"];
   for (const url of endpoints) {
     try {
-      const res = await fetch(url);
+      const res = await fetch(url, { cache: "no-cache" });
       if (res.ok) {
         state.bundle = await res.json();
         renderAll();
@@ -325,10 +326,11 @@ function renderClockStage(sc) {
   const maxDef = Math.max(...sc.defense_capacity, 300);
   const yMax = Math.ceil((maxDef * 1.28) / 50) * 50;
 
+  const isNarrow = window.innerWidth < 540;
   ch.setOption({
     animationDuration: 450,
     tooltip: { show: false },
-    grid: { left: 42, right: 34, top: 38, bottom: 28, containLabel: false },
+    grid: { left: isNarrow ? 26 : 42, right: isNarrow ? 20 : 34, top: 38, bottom: 28, containLabel: false },
     xAxis: {
       type: "category",
       boundaryGap: false,
@@ -337,9 +339,9 @@ function renderClockStage(sc) {
       axisTick: { show: false },
       axisLabel: {
         color: "#6b7280",
-        fontSize: 11,
+        fontSize: isNarrow ? 10 : 11,
         hideOverlap: true,
-        interval: Math.max(4, Math.floor(labels.length / 6)),
+        interval: Math.max(4, Math.floor(labels.length / (isNarrow ? 3 : 6))),
       },
     },
     yAxis: {
