@@ -118,7 +118,7 @@ function applyStaticTranslations() {
   set("shockTickerText", d.shockTickerText);
   const shockCount = (state.bundle && state.bundle.scenarios && state.bundle.scenarios.base && state.bundle.scenarios.base.structural_shocks)
     ? state.bundle.scenarios.base.structural_shocks.length
-    : 5;
+    : 7;
   set("shockFeedBtnLabel", state.shockFeedOpen ? d.shockFeedHide : d.shockFeedOpen(shockCount));
   set("shockFeedArrow", state.shockFeedOpen ? "▴" : "▾");
   set("shockFeedNote", d.shockFeedNote);

@@ -80,7 +80,13 @@ def test_simple_extrapolation_endpoint():
         assert d["sensitivity_range"]["earliest_ym"] is not None
         assert d["sensitivity_range"]["latest_ym"] is not None
         shock_ids = {s["id"] for s in d["structural_shocks"]}
-        assert {"dec_2026_ecc", "dec_2026_apereo_tto", "dec_2026_quantum_ecdlp"}.issubset(shock_ids)
+        assert {
+            "dec_2026_azure_cascade",
+            "dec_2026_nspm19",
+            "dec_2026_ecc",
+            "dec_2026_apereo_tto",
+            "dec_2026_quantum_ecdlp",
+        }.issubset(shock_ids)
 
 
 def test_full_snapshot_endpoint():

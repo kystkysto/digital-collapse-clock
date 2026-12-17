@@ -58,6 +58,48 @@ SCENARIO_PRESETS: dict[str, dict[str, Any]] = {
 # Verified real-world non-trend structural discontinuities (audited against primary advisories & preprints)
 STRUCTURAL_SHOCKS: list[dict[str, Any]] = [
     {
+        "id": "dec_2026_azure_cascade",
+        "date": "2026-12-14",
+        "category": "Hyperscaler SPOF Cascade",
+        "severity": "warn",
+        "title": "Microsoft Azure Storage (RDAgent) & M365 multi-region outage grounds ~300 IndiGo flights; simultaneous Meta disruption",
+        "detail": (
+            "Starting ~17:20 UTC on Dec 13 into Dec 14 (~11h window), memory corruption in Azure's Host Agent "
+            "(RDAgent) triggered multi-region storage and M365 failures, halting check-in/reservation systems at "
+            "India's largest airline IndiGo (~287-300 flights canceled, >51,000 passengers affected). A separate "
+            "internal fault simultaneously disrupted Meta (WhatsApp, Instagram, Facebook). Confirmed "
+            "software/infrastructure faults, not a cyberattack."
+        ),
+        "model_relevance": (
+            "Empirical cloud-to-physical cascade (cloud_infra -> transport_logistics): internal hyperscaler agent "
+            "bugs propagate across physical aviation without a single malicious packet."
+        ),
+        "sources": [
+            {"label": "Microsoft Azure Status History", "url": "https://azure.status.microsoft/en-us/status/history/"},
+        ],
+    },
+    {
+        "id": "dec_2026_nspm19",
+        "date": "2026-12-11",
+        "category": "AI Defense Mandate & 0-Day Wave",
+        "severity": "critical",
+        "title": "White House issues NSPM-19 ('Cybersecurity in the Era of Super Intelligence') amid active enterprise 0-day wave",
+        "detail": (
+            "Signed Dec 11, 2026, National Security Presidential Memorandum 19 puts federal civilian agencies on "
+            "30/60/90-day deadlines to inventory all internet-facing IT/OT assets and deploy AI-assisted defense "
+            "tools, responding to machine-speed exploitation across December zero-days in Microsoft ASP.NET/IIS "
+            "(NemesIIS), Exchange, OnlyOffice, and Cisco ASA/FTD."
+        ),
+        "model_relevance": (
+            "Direct policy signal for defense adaptation C(t): tests whether mandated AI-assisted defense can move "
+            "real-world infrastructure toward the +16%/yr adaptive trajectory."
+        ),
+        "sources": [
+            {"label": "CISA KEV Catalog", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"},
+            {"label": "White House Briefings", "url": "https://www.whitehouse.gov/"},
+        ],
+    },
+    {
         "id": "dec_2026_quantum_ecdlp",
         "date": "2026-12-08",
         "category": "Quantum Horizon (Theoretical)",
